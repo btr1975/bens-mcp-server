@@ -61,12 +61,18 @@ async def read_skill(uri: str, ctx: Context) -> str:
 
     for result_contents in result.contents:
         if hasattr(result_contents, "content"):
-            content = result_contents.content
+            this_content = result_contents.content
 
-            if isinstance(content, bytes):
-                content = content.decode()
+            if isinstance(this_content, bytes):
+                content = this_content.decode()
 
-            response = "\n".join(content)
+            elif isinstance(this_content, str):
+                content = this_content
+
+            else:
+                content = ""
+
+            response = content
 
     return response
 

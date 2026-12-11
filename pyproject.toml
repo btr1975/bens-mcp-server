@@ -44,11 +44,8 @@ classifiers = [
 
 
 dependencies = [
-    "fastmcp",
-    "uvicorn",
-    
-    
-    
+    "fastmcp==4.2.8",
+    "uvicorn==0.56.0",
 ]
 
 [dependency-groups]
