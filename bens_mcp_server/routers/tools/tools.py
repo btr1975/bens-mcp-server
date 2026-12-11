@@ -89,13 +89,10 @@ async def read_all_skills(ctx: Context) -> list[str]:
     responses = []
     skills_resources = await list_skills(ctx=ctx)
 
-    print(skills_resources)
-
     if not skills_resources:
         return responses
 
     for skill in skills_resources:
-        print(skill)
         skill_uri = skill.get("uri", "")
 
         response = await read_skill(uri=skill_uri, ctx=ctx)
