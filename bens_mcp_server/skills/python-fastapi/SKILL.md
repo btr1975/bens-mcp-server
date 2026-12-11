@@ -8,7 +8,7 @@ metadata:
 
 # Information
 
-It is important when using FastAPI to fully form the endpoints, query params, and path params.
+It is important when using FastAPI to fully form the endpoints, query params, path params, anf form params.
 
 Always also use these skills.
 
@@ -93,4 +93,60 @@ async def get_template(
         raise HTTPException(status_code=400, detail=error_message) from error
 
     return template_response
+```
+
+## Path Params
+
+* Good
+
+```python
+SchemaNamePathParam = Annotated[
+    str,
+    Path(
+        pattern=STRING_NO_SPACES,
+        description="The name of the schema",
+        min_length=2,
+        examples=["some-template-name"],
+    ),
+]
+SchemaVersionPathParam = Annotated[
+    str,
+    Path(pattern=STRING_SEMVER, description="The version of the schema in semVer", min_length=5, examples=["1.0.0"]),
+]
+TemplateNamePathParam = Annotated[
+    str,
+    Path(
+        pattern=STRING_NO_SPACES,
+        description="The name of the template",
+        min_length=2,
+        examples=["some-template-name"],
+    ),
+]
+```
+
+## Query Params
+
+* Good
+
+```python
+SchemaNameRegexQueryParam = Annotated[str, Query(description="The regex for schema name search")]
+SchemaVersionRegexQueryParam = Annotated[str, Query(description="The regex for schema version search")]
+SkipQueryParam = Annotated[int, Query(description="Skip records", ge=0)]
+LimitQueryParam = Annotated[int, Query(description="Limit Records", ge=0)]
+TemplateNameRegexQueryParam = Annotated[str, Query(description="The regex for template name search")]
+```
+
+## Form Params
+
+* Good
+
+```python
+SchemaNameFormParam = Annotated[
+    str,
+    Form(pattern=STRING_NO_SPACES, description="The name of the schema", min_length=2, examples=["some-schema-name"]),
+]
+SchemaVersionFormParam = Annotated[
+    str,
+    Form(pattern=STRING_SEMVER, description="The version of the schema in semVer", min_length=5, examples=["1.0.0"]),
+]
 ```
