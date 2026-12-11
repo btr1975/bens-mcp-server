@@ -15,6 +15,7 @@ the directory.  Typically called ".ven" or "venv".
 Always also use these skills.
 
 * [python-preferred-libraries](../python-preferred-libraries)
+* [python-pydantic](../python-pydantic)
 
 ## Testing
 

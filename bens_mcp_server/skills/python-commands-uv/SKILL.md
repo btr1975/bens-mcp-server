@@ -14,6 +14,7 @@ It is always important to keep code human-readable. So ALWAYS use the skill call
 Always also use these skills.
 
 * [python-preferred-libraries](../python-preferred-libraries)
+* [python-pydantic](../python-pydantic)
 
 ## Testing
 
