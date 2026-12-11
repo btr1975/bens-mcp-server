@@ -3,7 +3,7 @@ name: python-preferred-libraries
 description: When writing Python code use this skill it states my preferred libraries
 metadata:
   author: Benjamin P. Trachtenberg
-  version: 2026.12.10.002
+  version: 2026.12.11.001
 ---
 
 # Information
