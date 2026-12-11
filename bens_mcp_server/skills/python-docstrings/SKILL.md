@@ -2,7 +2,7 @@
 name: python-docstrings
 description: When writing Python code use this skill for how to create Python docstrings
 metadata:
-  author: Benjamin P Trachtenberg
+  author: Benjamin P. Trachtenberg
   version: 2026.12.10.002
 ---
 
