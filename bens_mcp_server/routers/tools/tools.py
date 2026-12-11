@@ -2,10 +2,104 @@
 tools
 """
 
+from fastmcp import Context
 from bens_mcp_server.web_app import mcp
 
 
-@mcp.tool
-def add(a: int, b: int) -> int:
-    """Adds two integer numbers together."""
-    return a + b
+@mcp.tool(
+    name="list-skills",
+    title="List all available skills on this MCP",
+    version="1.0.0",
+    tags=["skills"],
+)
+async def list_skills(ctx: Context) -> list[dict[str, str | None]]:
+    """List all available agent skills and their resource URIs.
+
+    :param ctx: FastMCP context
+
+    :returns: list of skills
+    """
+    resources = await ctx.list_resources()
+    skills = []
+
+    for res in resources:
+        uri = str(res.uri)
+        if uri.startswith("skill://") and uri.endswith("/SKILL.md"):
+            skills.append(
+                {
+                    "name": res.name,
+                    "uri": uri,
+                    "description": res.description,
+                }
+            )
+
+    return skills
+
+
+@mcp.tool(
+    name="read-skill",
+    title="Read the full contents of a skill",
+    version="1.0.0",
+    tags=["skills"],
+)
+async def read_skill(uri: str, ctx: Context) -> str:
+    """Read the full contents of a skill file (such as SKILL.md) by its skill:// URI.
+
+    :param uri: The skill URI
+    :param ctx: FastMCP context
+
+    :returns: The data
+
+    :raises: ValueError: If the URI does not start with skill://
+    """
+    if not uri.startswith("skill://"):
+        raise ValueError("URI must start with skill://")
+
+    result = await ctx.read_resource(uri)
+
+    response = ""
+
+    for result_contents in result.contents:
+        if hasattr(result_contents, "content"):
+            content = result_contents.content
+
+            if isinstance(content, bytes):
+                content = content.decode()
+
+            response = "\n".join(content)
+
+    return response
+
+
+@mcp.tool(
+    name="read-all-skills",
+    title="Read the full contents of all skills",
+    version="1.0.0",
+    tags=["skills"],
+)
+async def read_all_skills(ctx: Context) -> list[str]:
+    """Read the full contents of all skills on this MCP
+
+    :param ctx: FastMCP context
+
+    :returns: The data
+
+    :raises: ValueError: If the URI does not start with skill://
+    """
+    responses = []
+    skills_resources = await list_skills(ctx=ctx)
+
+    print(skills_resources)
+
+    if not skills_resources:
+        return responses
+
+    for skill in skills_resources:
+        print(skill)
+        skill_uri = skill.get("uri", "")
+
+        response = await read_skill(uri=skill_uri, ctx=ctx)
+
+        responses.append(response)
+
+    return responses
