@@ -1,17 +1,13 @@
 [build-system]
-
 requires = [
     "uv_build>=0.13.5,<0.14.0",
 ]
 build-backend = "uv_build"
 
-
 [project]
 name = "bens-mcp-server"
-
 readme = "README.md"
 version = "0.1.0"
-
 requires-python = ">=3.11"
 description = "A MCP server with tooling Ben likes"
 keywords = [
@@ -40,15 +36,12 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
-    "Programming Language :: Python :: 3.14",]
-
+    "Programming Language :: Python :: 3.14",
+]
 
 dependencies = [
-    "fastmcp",
-    "uvicorn",
-    
-    
-    
+    "fastmcp==4.2.8",
+    "uvicorn==0.56.0",
 ]
 
 [dependency-groups]
@@ -68,7 +61,6 @@ dev = [
     "complexipy",
 ]
 
-
 [project.urls]
 Documentation = "https://bens-mcp-server.readthedocs.io/en/latest/"
 Source = "https://github.com/btr1975/bens-mcp-server"
@@ -77,15 +69,14 @@ Tracker = "https://github.com/btr1975/bens-mcp-server/issues"
 [project.scripts]
 bens-mcp-server-cli = "bens_mcp_server:cli"
 
-
 [tool.uv.build-backend]
 module-root = ""
 module-name = "bens_mcp_server"
 
-
 [tool.pytest.ini_options]
 addopts = "--strict-markers"
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 markers = [
     "place_holder: marks tests as place_holder (deselect with -m 'not place_holder')",
 ]
@@ -116,8 +107,6 @@ target-version = [
     "py312",
 ]
 
-
-
 [tool.bandit]
 exclude_dirs = [
     "tests",
@@ -145,11 +134,8 @@ report-ignored = false
 output-format = ["json"]
 output = "complexipy-results.json"
 
-
 # UV settings reference https://docs.astral.sh/uv/reference/settings/
 
 [tool.uv]
 keyring-provider = "subprocess"
 system-certs = true
-
-
