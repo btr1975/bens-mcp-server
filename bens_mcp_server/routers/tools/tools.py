@@ -38,7 +38,7 @@ async def list_skills(ctx: Context) -> list[dict[str, str | None]]:
 
 @mcp.tool(
     name="read-skill",
-    title="Read the full contents of a skill",
+    title="Read the full contents of a skill on this MCP",
     version="1.0.0",
     tags=["skills"],
 )
@@ -73,7 +73,7 @@ async def read_skill(uri: str, ctx: Context) -> str:
 
 @mcp.tool(
     name="read-all-skills",
-    title="Read the full contents of all skills",
+    title="Read the full contents of all skills on this MCP",
     version="1.0.0",
     tags=["skills"],
 )
