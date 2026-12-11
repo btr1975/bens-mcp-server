@@ -136,3 +136,10 @@ dmypy.json
 
 # No temp_*.py files
 temp_*.py
+
+# Using UV so no requirements files
+requirements.txt
+requirements-dev.txt
+
+# No complexity results
+complexipy-results.json

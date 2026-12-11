@@ -10,7 +10,7 @@ from bens_mcp_server.web_app import mcp
     name="list-skills",
     title="List all available skills on this MCP",
     version="1.0.0",
-    tags=["skills"],
+    tags={"skills"},
 )
 async def list_skills(ctx: Context) -> list[dict[str, str | None]]:
     """List all available agent skills and their resource URIs.
@@ -40,7 +40,7 @@ async def list_skills(ctx: Context) -> list[dict[str, str | None]]:
     name="read-skill",
     title="Read the full contents of a skill on this MCP",
     version="1.0.0",
-    tags=["skills"],
+    tags={"skills"},
 )
 async def read_skill(uri: str, ctx: Context) -> str:
     """Read the full contents of a skill file (such as SKILL.md) by its skill:// URI.
@@ -81,7 +81,7 @@ async def read_skill(uri: str, ctx: Context) -> str:
     name="read-all-skills",
     title="Read the full contents of all skills on this MCP",
     version="1.0.0",
-    tags=["skills"],
+    tags={"skills"},
 )
 async def read_all_skills(ctx: Context) -> list[str]:
     """Read the full contents of all skills on this MCP
@@ -92,14 +92,16 @@ async def read_all_skills(ctx: Context) -> list[str]:
 
     :raises: ValueError: If the URI does not start with skill://
     """
-    responses = []
+    responses: list[str] = []
     skills_resources = await list_skills(ctx=ctx)
 
     if not skills_resources:
         return responses
 
     for skill in skills_resources:
-        skill_uri = skill.get("uri", "")
+        skill_uri = skill.get("uri")
+        if skill_uri is None:
+            raise ValueError("Skill resource is missing a URI")
 
         response = await read_skill(uri=skill_uri, ctx=ctx)
 
