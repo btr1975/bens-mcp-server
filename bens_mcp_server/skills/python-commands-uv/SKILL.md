@@ -15,6 +15,7 @@ Always also use these skills.
 
 * [python-preferred-libraries](../python-preferred-libraries)
 * [python-pydantic](../python-pydantic)
+* [python-fastapi](../python-fastapi)
 
 ## Testing
 
