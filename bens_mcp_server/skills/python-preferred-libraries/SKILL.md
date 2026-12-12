@@ -1,65 +1,14 @@
 ---
 name: python-preferred-libraries
-description: When writing Python code use this skill it states my preferred libraries
+description: >
+  Write, modify, refactor, and review Python code.
+  Provides the preferred Python libraries.
 metadata:
   author: Benjamin P. Trachtenberg
-  version: 2026.12.11.001
+  version: 2026.12.12.001
 ---
 
-# Information
-
-I have a preference for what Python libraries to use.  Use them.
-
-## REST API
-
-* FastAPI
-* Pydantic
-
-## MCP (Model Context Protocol)
-
-* FastMCP
-
-## Anything that makes GET, POST, PATCH, PUT, DELETE type calls
-
-* niquests
-
-## YAML
-
-* pyyaml
-
-## .env
-
-* python-dotenv
-
-## MongoDB
-
-* pymongo
-
-## Testing
-
-* pytest-cov
-* pytest-asyncio
-
-## Formatting and Format Checking
-
-* black
-* mypy
-
-## Linting
-
-* pylint
-
-## Type Hint Checking
-
-* mypy
-
-## Complexity
-
-* complexipy
-
-## Security
-
-* bandit
+# Python Development
 
 ## Other Library Information
 
