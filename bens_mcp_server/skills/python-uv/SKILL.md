@@ -2,7 +2,7 @@
 name: python-uv
 description: >
   Write, modify, refactor, and review Python code.
-  Use when working with Python files and the packaging is UV by Astral
+  Use when working with Python files and the packaging is UV by Astral.
   This is for functions, classes, modules, or packages.
   Provides standards for typing, documentation, naming, and error handling.
 metadata:

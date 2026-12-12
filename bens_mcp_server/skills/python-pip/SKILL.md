@@ -2,7 +2,7 @@
 name: python-pip
 description: >
   Write, modify, refactor, and review Python code.
-  Use when working with Python files and the packaging is PIP
+  Use when working with Python files and the packaging is PIP.
   This is for functions, classes, modules, or packages.
   Provides standards for typing, documentation, naming, and error handling.
 metadata:
