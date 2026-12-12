@@ -16,20 +16,16 @@ metadata:
 
 - Keep code human-readable
 
+## Always Use These Skills
 
+| SKILL | USE |
+|---|---|
+| python-docstrings | When writing Python docstrings |
+| python-preferred-libraries | To decide what libraries to use |
+| python-pydantic | When using the Pydantic library |
+| python-fastapi | When using the FastAPI library |
 
-
-It is always important to keep code human-readable. So ALWAYS use the skill called 
-"[python-docstrings](../python-docstrings)". 
-
-Always also use these skills.
-
-* [python-preferred-libraries](../python-preferred-libraries)
-* [python-pydantic](../python-pydantic)
-* [python-fastapi](../python-fastapi)
-
-
-## Reference Routing
+## Task Reference Routing
 
 | Task | Reference |
 |---|---|
