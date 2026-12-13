@@ -9,8 +9,8 @@ from bens_mcp_server import bens_mcp_server_cli
 from bens_mcp_server.routers.prompts.prompts import ask_about_topic
 
 
-def test_prompt_and_resource() -> None:
-    """Prompt and resource handlers should return their configured messages."""
+def test_prompt() -> None:
+    """The prompt handler should return its configured message."""
     assert ask_about_topic("testing") == "Can you please explain the concept of 'testing'?"
 
 
@@ -34,6 +34,7 @@ def test_cli_runs_http(monkeypatch: pytest.MonkeyPatch) -> None:
     def run(app: str, host: str, port: int) -> None:
         calls.append((app, host, port))
 
+    monkeypatch.setattr(bens_mcp_server_cli.uvicorn, "run", run)
     monkeypatch.setattr(sys, "argv", ["bens-mcp-server-cli", "http", "-b", "0.0.0.0", "-p", "8080"])
 
     bens_mcp_server_cli.cli()
