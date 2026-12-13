@@ -22,7 +22,7 @@ metadata:
 |---|---|
 | golang-docstrings | When writing GO (golang) docstrings |
 | golang-preferred-libraries | To decide what libraries to use |
-
+| golang-temporal | When writting GO (golang) using the temporal library |
 
 ## Task Reference Routing
 
