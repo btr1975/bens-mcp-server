@@ -24,19 +24,12 @@ metadata:
 | golang-preferred-libraries | To decide what libraries to use |
 
 
+## Task Reference Routing
 
-## Keep Things Tidy
-
-* Removes and adds dependencies
-
-```text
-go mod tidy
-```
-
-## Check Security
-
-* Catch suspicious code
-
-```text
-go vet ./...
-```
+| Task | Reference |
+|---|---|
+| Testing | [testing.md](references/testing.md) |
+| Coverage | [coverage.md](references/coverage.md) |
+| Code Format | [format.md](references/format.md) |
+| Check Security | [check-security.md](references/check-security.md) |
+| Tidy Dependencies | [tidy.md](references/tidy.md) |
