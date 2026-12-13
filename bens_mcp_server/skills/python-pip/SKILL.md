@@ -7,7 +7,7 @@ description: >
   Provides standards for typing, documentation, naming, and error handling.
 metadata:
   author: Benjamin P. Trachtenberg
-  version: 2026.12.12.001
+  version: 2026.12.12.002
 ---
 
 # Python Development with PIP Packaging
@@ -24,6 +24,7 @@ metadata:
 | python-preferred-libraries | To decide what libraries to use |
 | python-pydantic | When using the Pydantic library |
 | python-fastapi | When using the FastAPI library |
+| python-temporal | When using the temporalio librbary |
 
 ## Task Reference Routing
 
