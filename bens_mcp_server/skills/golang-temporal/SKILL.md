@@ -1,5 +1,5 @@
 ---
-name: python-temporal
+name: golang-temporal
 description: >
   Write, modify, refactor, and review GO (golang) code using the temporal library.
   Use when working with GO (golang) files.
@@ -19,6 +19,9 @@ metadata:
 
 | For | Reference |
 |---|---|
+| Example Client Factory | [example-client-factory.md](references/example-client-factory.md) |
+| Example Activities | [example-activities.md](references/example-activities.md) |
+| Example Workflows | [example-workflows.md](references/example-workflows.md) |
 | Advanced Features | [advanced-features.md](references/advanced-features.md) |
 | Data Handling | [data-handling.md](references/data-handling.md) |
 | Determinism | [determinism.md](references/determinism.md) |
