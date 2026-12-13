@@ -6,7 +6,7 @@ description: >
   Provides standards for writing python using the FastAPI library.
 metadata:
   author: Benjamin P. Trachtenberg
-  version: 2026.12.11.001
+  version: 2026.12.13.001
 ---
 
 # Python Development
