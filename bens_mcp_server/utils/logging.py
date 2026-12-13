@@ -16,6 +16,7 @@ def get_application_logger() -> logging.Logger:
 
     return logger
 
+
 def get_application_child_logger(name: str) -> logging.Logger:
     """Get the application child logger.
 
