@@ -34,7 +34,7 @@ metadata:
 | External Storage | [external-storage.md](references/external-storage.md) |
 | Gotchas | [gotchas.md](references/gotchas.md) |
 | Temporal Nexus | [nexus.md](references/nexus.md) |
-| Observibility | [observability.md](references/observability.md) |
+| Observability | [observability.md](references/observability.md) |
 | Patterns | [patterns.md](references/patterns.md) |
 | Priority Fairness | [priority-fairness.md](references/priority-fairness.md) |
 | Python with Temporal | [python.md](references/python.md) |
