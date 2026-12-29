@@ -1,65 +1,31 @@
 ---
 name: python-preferred-libraries
-description: When writing Python code use this skill it states my preferred libraries
+description: >
+  Write, modify, refactor, and review Python code.
+  Provides the preferred Python libraries.
 metadata:
   author: Benjamin P. Trachtenberg
-  version: 2026.12.11.001
+  version: 2026.12.12.001
 ---
 
-# Information
+# Python Development
 
-I have a preference for what Python libraries to use.  Use them.
+## Reference Routing
 
-## REST API
-
-* FastAPI
-* Pydantic
-
-## MCP (Model Context Protocol)
-
-* FastMCP
-
-## Anything that makes GET, POST, PATCH, PUT, DELETE type calls
-
-* niquests
-
-## YAML
-
-* pyyaml
-
-## .env
-
-* python-dotenv
-
-## MongoDB
-
-* pymongo
-
-## Testing
-
-* pytest-cov
-* pytest-asyncio
-
-## Formatting and Format Checking
-
-* black
-* mypy
-
-## Linting
-
-* pylint
-
-## Type Hint Checking
-
-* mypy
-
-## Complexity
-
-* complexipy
-
-## Security
-
-* bandit
+| For | Reference |
+|---|---|
+| Complexity Checking | [complexity.md](references/complexity.md) |
+| .env | [dotenv.md](references/dotenv.md)|
+| Code Formatting | [format.md](references/format.md) |
+| Linting | [linting.md](references/linting.md) |
+| MCP (Model Context Protocol) Servers | [mcp.md](references/mcp.md) |
+| MongoDB | [mongodb.md](references/mongodb.md) |
+| REST APIs, and Web Servers | [rest-api.md](references/rest-api.md) |
+| Checking Security | [security.md](references/security.md) |
+| Testing | [testing.md](references/testing.md) |
+| Type-Hint Checking | [type-hint-checking.md](references/type-hint-checking.md) |
+| Making Web Calls GET, POST, PATCH, DELETE | [web-calls.md](references/web-calls.md) |
+| YAML | [yaml.md](references/yaml.md) |
 
 ## Other Library Information
 

@@ -6,14 +6,20 @@ from types import SimpleNamespace
 import pytest
 
 from bens_mcp_server import bens_mcp_server_cli
-from bens_mcp_server.routers.prompts.prompts import ask_about_topic
-from bens_mcp_server.routers.resources.resources import get_greeting
+from bens_mcp_server.routers.prompts.prompts import ask_about_topic, setup_mcp
 
 
-def test_prompt_and_resource() -> None:
-    """Prompt and resource handlers should return their configured messages."""
+def test_prompt() -> None:
+    """The prompt handler should return its configured message."""
     assert ask_about_topic("testing") == "Can you please explain the concept of 'testing'?"
-    assert get_greeting() == "Hello from FastMCP Resources!"
+
+
+def test_setup_mcp() -> None:
+    """The setup prompt should describe the configured MCP server."""
+    prompt = setup_mcp()
+
+    assert "MCP Name: bens-mcp-server" in prompt
+    assert "Instructions:" in prompt
 
 
 def test_cli_argument_parser() -> None:
@@ -55,19 +61,26 @@ def test_cli_runs_stdio(monkeypatch: pytest.MonkeyPatch) -> None:
     assert calls == [True]
 
 
-def test_cli_handles_missing_file(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
-    """Expected file errors should be reported without escaping the CLI."""
+@pytest.mark.parametrize(
+    "error",
+    [AttributeError("missing"), FileNotFoundError("missing"), FileExistsError("exists"), RuntimeError("failed")],
+)
+def test_cli_handles_expected_errors(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    error: Exception,
+) -> None:
+    """CLI errors should be reported and followed by parser help."""
+    parser = bens_mcp_server_cli.cli_argument_parser()
 
-    class Parser:
-        def parse_args(self) -> SimpleNamespace:
-            raise FileNotFoundError("missing")
+    def parse_args() -> SimpleNamespace:
+        raise error
 
-        def print_help(self) -> None:
-            print("help")
-
-    monkeypatch.setattr(bens_mcp_server_cli, "cli_argument_parser", lambda: Parser())
+    monkeypatch.setattr(parser, "parse_args", parse_args)
+    monkeypatch.setattr(bens_mcp_server_cli, "cli_argument_parser", lambda: parser)
 
     bens_mcp_server_cli.cli()
 
     output = capsys.readouterr().out
-    assert "missing" in output
+    assert str(error) in output
+    assert "usage:" in output

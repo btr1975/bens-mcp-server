@@ -1,19 +1,19 @@
 ---
 name: golang-preferred-libraries
-description: When writing GO (golang) code use this skill it states my preferred libraries
+description: >
+  Write, modify, refactor, and review GO (golang) code.
+  Provides the preferred GO (golang) libraries.
 metadata:
   author: Benjamin P. Trachtenberg
-  version: 2026.12.11.001
+  version: 2026.12.13.001
 ---
 
-# Information
 
-I have a preference for what GO libraries to use.  Use them.
+# GO (golang) Development
 
-## Testing
+## Reference Routing
 
-* testify
-
-## CLI Creation
-
-* spf13/cobra
+| For | Reference |
+|---|---|
+| CLI | [cli.md](references/cli.md)|
+| Testing | [testing.md](references/testing.md)[dotenv.md](references/dotenv.md) |

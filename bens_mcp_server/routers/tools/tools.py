@@ -4,6 +4,9 @@ tools
 
 from fastmcp import Context
 from bens_mcp_server.web_app import mcp
+from bens_mcp_server.utils.logging import get_application_child_logger
+
+LOGGER = get_application_child_logger(name=__name__)
 
 
 @mcp.tool(
@@ -19,6 +22,8 @@ async def list_skills(ctx: Context) -> list[dict[str, str | None]]:
 
     :returns: list of skills
     """
+    LOGGER.info("Listing skills")
+
     resources = await ctx.list_resources()
     skills = []
 
@@ -52,6 +57,8 @@ async def read_skill(uri: str, ctx: Context) -> str:
 
     :raises: ValueError: If the URI does not start with skill://
     """
+    LOGGER.info("Reading skill %s", uri)
+
     if not uri.startswith("skill://"):
         raise ValueError("URI must start with skill://")
 
@@ -92,6 +99,8 @@ async def read_all_skills(ctx: Context) -> list[str]:
 
     :raises: ValueError: If the URI does not start with skill://
     """
+    LOGGER.info("Reading all skills")
+
     responses: list[str] = []
     skills_resources = await list_skills(ctx=ctx)
 

@@ -1,0 +1,3 @@
+# Type Hint Checking
+
+* mypy
