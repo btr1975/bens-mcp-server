@@ -2,17 +2,19 @@
 prompts
 """
 
-from bens_mcp_server.web_app import mcp
+from fastmcp import FastMCP
 from bens_mcp_server.utils.logging import get_application_child_logger
 
 LOGGER = get_application_child_logger(name=__name__)
 
+router = FastMCP(name="prompts")
 
-@mcp.prompt(
+
+@router.prompt(
     name="ask-about-topic",
     title="Ask about a topic",
     version="1.0.0",
-    tags={"prompts"},
+    tags={"research"},
 )
 def ask_about_topic(topic: str) -> str:
     """Generate a user message asking for an explanation of a topic.
@@ -24,22 +26,22 @@ def ask_about_topic(topic: str) -> str:
     return f"Can you please explain the concept of '{topic}'?"
 
 
-@mcp.prompt(
-    name="setup-mcp",
-    title="Setup MCP",
+@router.prompt(
+    name="setup-mcp-skills",
+    title="Setup MCP Skills",
     version="1.0.0",
-    tags={"prompts"},
+    tags={"setup"},
 )
-def setup_mcp() -> str:
-    """A simple prompt to set up using this MCP
+def setup_mcp_skills() -> str:
+    """A simple prompt to set up using this MCP's skills
 
     :returns: The prompt
     """
     LOGGER.info("Getting setup-mcp prompt")
 
-    prompt = f"""
-    MCP Name: {mcp.name}
-    MCP Version: {mcp.version}
-    Instructions: {mcp.instructions}
+    prompt = """
+    List the skills available using tool: list-skills
+    
+    Instructions: Use the available skills when applicable.
     """
     return prompt

@@ -1,15 +1,22 @@
 """
-tools
+tools to lookup skills
 """
 
-from fastmcp import Context
-from bens_mcp_server.web_app import mcp
+from pathlib import Path
+from fastmcp import Context, FastMCP
+from fastmcp.skills.provider import SkillsDirectoryProvider
 from bens_mcp_server.utils.logging import get_application_child_logger
 
 LOGGER = get_application_child_logger(name=__name__)
 
+skills_directory = Path(__file__).parent.parent.parent.joinpath("skills").resolve()
 
-@mcp.tool(
+skills_directory_provider = SkillsDirectoryProvider(roots=skills_directory)
+
+router = FastMCP(name="skills-tools", providers=[skills_directory_provider])
+
+
+@router.tool(
     name="list-skills",
     title="List all available skills on this MCP",
     version="1.0.0",
@@ -41,7 +48,7 @@ async def list_skills(ctx: Context) -> list[dict[str, str | None]]:
     return skills
 
 
-@mcp.tool(
+@router.tool(
     name="read-skill",
     title="Read the full contents of a skill on this MCP",
     version="1.0.0",
@@ -84,7 +91,7 @@ async def read_skill(uri: str, ctx: Context) -> str:
     return response
 
 
-@mcp.tool(
+@router.tool(
     name="read-all-skills",
     title="Read the full contents of all skills on this MCP",
     version="1.0.0",
