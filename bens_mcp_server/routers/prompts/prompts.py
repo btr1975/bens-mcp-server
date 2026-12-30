@@ -42,6 +42,6 @@ def setup_mcp_skills() -> str:
     prompt = """
     List the skills available using tool: list-skills
     
-    Instructions: Use the available tools when needed.
+    Instructions: Use the available skills when needed.
     """
     return prompt
