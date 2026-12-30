@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from bens_mcp_server import bens_mcp_server_cli
-from bens_mcp_server.routers.prompts.prompts import ask_about_topic, setup_mcp
+from bens_mcp_server.routers.prompts.prompts import ask_about_topic, setup_mcp_skills
 
 
 def test_prompt() -> None:
@@ -16,9 +16,9 @@ def test_prompt() -> None:
 
 def test_setup_mcp() -> None:
     """The setup prompt should describe the configured MCP server."""
-    prompt = setup_mcp()
+    prompt = setup_mcp_skills()
 
-    assert "MCP Name: bens-mcp-server" in prompt
+    assert "List the skills available using tool: list-skills" in prompt
     assert "Instructions:" in prompt
 
 

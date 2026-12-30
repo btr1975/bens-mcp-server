@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from bens_mcp_server.routers.tools import tools
+from bens_mcp_server.routers.tools import skills_tools
 
 
 class ResourceContext:
@@ -39,7 +39,7 @@ async def test_list_skills_filters_skill_resources() -> None:
         ]
     )
 
-    result = await tools.list_skills(context)
+    result = await skills_tools.list_skills(context)
 
     assert result == [{"name": "one", "uri": "skill://one/SKILL.md", "description": "First"}]
 
@@ -53,14 +53,14 @@ async def test_read_skill_content_types(value: object, expected: str) -> None:
     """Skill content should be normalized to text."""
     context = ContentContext([SimpleNamespace(content=value)])
 
-    assert await tools.read_skill("skill://one/SKILL.md", context) == expected
+    assert await skills_tools.read_skill("skill://one/SKILL.md", context) == expected
 
 
 @pytest.mark.asyncio
 async def test_read_skill_rejects_non_skill_uri() -> None:
     """Non-skill URIs should be rejected."""
     with pytest.raises(ValueError, match="skill://"):
-        await tools.read_skill("resource://other", ContentContext([]))
+        await skills_tools.read_skill("resource://other", ContentContext([]))
 
 
 @pytest.mark.asyncio
@@ -73,10 +73,10 @@ async def test_read_all_skills_reads_each_skill(monkeypatch: pytest.MonkeyPatch)
     async def read_skill(uri: str, *, ctx: object) -> str:
         return uri
 
-    monkeypatch.setattr(tools, "list_skills", list_skills)
-    monkeypatch.setattr(tools, "read_skill", read_skill)
+    monkeypatch.setattr(skills_tools, "list_skills", list_skills)
+    monkeypatch.setattr(skills_tools, "read_skill", read_skill)
 
-    assert await tools.read_all_skills(object()) == [
+    assert await skills_tools.read_all_skills(object()) == [
         "skill://one/SKILL.md",
         "skill://two/SKILL.md",
     ]
@@ -89,9 +89,9 @@ async def test_read_all_skills_returns_empty_when_no_skills(monkeypatch: pytest.
     async def list_skills(*, ctx: object) -> list[dict[str, str]]:
         return []
 
-    monkeypatch.setattr(tools, "list_skills", list_skills)
+    monkeypatch.setattr(skills_tools, "list_skills", list_skills)
 
-    assert await tools.read_all_skills(object()) == []
+    assert await skills_tools.read_all_skills(object()) == []
 
 
 @pytest.mark.asyncio
@@ -101,7 +101,7 @@ async def test_read_all_skills_rejects_missing_uri(monkeypatch: pytest.MonkeyPat
     async def list_skills(*, ctx: object) -> list[dict[str, str | None]]:
         return [{"uri": None}]
 
-    monkeypatch.setattr(tools, "list_skills", list_skills)
+    monkeypatch.setattr(skills_tools, "list_skills", list_skills)
 
     with pytest.raises(ValueError, match="missing a URI"):
-        await tools.read_all_skills(object())
+        await skills_tools.read_all_skills(object())
