@@ -1,0 +1,15 @@
+{
+    "version": "1.0.0",
+    "rules": [
+        {
+          "id": "W9001",
+          "symbol": "no-print",
+          "category": "logging",
+          "severity": "warning",
+          "description": "Use logging instead of print.",
+          "rationale": "Ensure consistent observability.",
+          "bad_example": "print('Processing request')",
+          "good_example": "logger.info('Processing request')"
+        }
+    ]
+}
