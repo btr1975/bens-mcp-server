@@ -20,6 +20,66 @@
           "rationale": "Improve static analysis and code clarity.",
           "bad_example": "def greet(name):",
           "good_example": "def greet(name: str) -> str:"
+        },
+        {
+          "id": "C9001",
+          "symbol": "missing-returns-doc",
+          "category": "documentation",
+          "severity": "convention",
+          "description": "Document the return value of every documented function.",
+          "rationale": "Ensure return behavior is clear, including functions that return None.",
+          "bad_example": "\"\"\"Greet someone.\"\"\"",
+          "good_example": "\"\"\":returns: A greeting\"\"\""
+        },
+        {
+          "id": "C9002",
+          "symbol": "docstring-section-spacing",
+          "category": "documentation",
+          "severity": "convention",
+          "description": "Separate reStructuredText docstring sections with a blank line.",
+          "rationale": "Keep parameter, return, and exception documentation readable and consistent.",
+          "bad_example": ":param name: Person to greet\n:returns: A greeting",
+          "good_example": ":param name: Person to greet\n\n:returns: A greeting"
+        },
+        {
+          "id": "C9003",
+          "symbol": "non-rest-docstring",
+          "category": "documentation",
+          "severity": "convention",
+          "description": "Use reStructuredText fields in docstrings.",
+          "rationale": "Keep Python documentation compatible with the project's documentation tooling.",
+          "bad_example": "Args:\n    name: Person to greet",
+          "good_example": ":param name: Person to greet"
+        },
+        {
+          "id": "C9004",
+          "symbol": "init-docstring",
+          "category": "documentation",
+          "severity": "convention",
+          "description": "Do not add a docstring to a class __init__ method.",
+          "rationale": "Keep constructor documentation on the class or public API instead.",
+          "bad_example": "def __init__(self):\n    \"\"\"Initialize the object.\"\"\"",
+          "good_example": "def __init__(self):\n    pass"
+        },
+        {
+          "id": "C9005",
+          "symbol": "missing-pydantic-model-config",
+          "category": "pydantic",
+          "severity": "convention",
+          "description": "Define model_config on every Pydantic BaseModel.",
+          "rationale": "Make Pydantic model behavior explicit and consistent.",
+          "bad_example": "class User(BaseModel):\n    name: str",
+          "good_example": "class User(BaseModel):\n    model_config = ConfigDict(extra='forbid')"
+        },
+        {
+          "id": "C9006",
+          "symbol": "pydantic-field-required",
+          "category": "pydantic",
+          "severity": "convention",
+          "description": "Use Field(...) for configured Pydantic model fields.",
+          "rationale": "Keep field defaults and validation metadata explicit.",
+          "bad_example": "name: str = 'anonymous'",
+          "good_example": "name: str = Field(default='anonymous')"
         }
     ]
 }

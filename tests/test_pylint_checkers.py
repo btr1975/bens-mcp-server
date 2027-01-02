@@ -21,6 +21,14 @@ for package_name, package_path in package_paths.items():
 
 from bens_mcp_server.linters.pylint_linters.checkers.w9002_type_hints import TypeHintsChecker
 from bens_mcp_server.linters.pylint_linters.checkers.w9001_no_print import NoPrintChecker
+from bens_mcp_server.linters.pylint_linters.checkers.c9001_missing_returns import MissingReturnsChecker
+from bens_mcp_server.linters.pylint_linters.checkers.c9002_docstring_spacing import DocstringSpacingChecker
+from bens_mcp_server.linters.pylint_linters.checkers.c9003_non_rest_docstrings import NonRestDocstringsChecker
+from bens_mcp_server.linters.pylint_linters.checkers.c9004_init_docstrings import InitDocstringsChecker
+from bens_mcp_server.linters.pylint_linters.checkers.c9005_pydantic_model_config import (
+    PydanticModelConfigChecker,
+)
+from bens_mcp_server.linters.pylint_linters.checkers.c9006_pydantic_fields import PydanticFieldsChecker
 
 
 def _checker() -> TypeHintsChecker:
@@ -108,3 +116,151 @@ logging.info("hello")
     checker.visit_call(module.body[1].value)
 
     checker.add_message.assert_called_once_with("no-print", node=module.body[0].value)
+
+
+def test_docstrings_checker_requires_returns_documentation() -> None:
+    """Documented functions should describe their return value."""
+    module = astroid.parse('''
+def greet(name: str) -> str:
+    """Greet someone.
+
+    :param name: Person to greet
+    """
+    return name
+''')
+    checker = MissingReturnsChecker(Mock())
+    checker.add_message = Mock()
+
+    checker.visit_functiondef(module.body[0])
+
+    checker.add_message.assert_called_once_with("missing-returns-doc", node=module.body[0])
+
+
+def test_docstrings_checker_accepts_return_documentation_and_section_spacing() -> None:
+    """Well-formed reStructuredText sections should pass."""
+    module = astroid.parse('''
+def greet(name: str) -> str:
+    """Greet someone.
+
+    :param name: Person to greet
+
+    :returns: A greeting
+
+    :raises: ValueError when the name is invalid
+    """
+    return name
+''')
+    checker = MissingReturnsChecker(Mock())
+    checker.add_message = Mock()
+
+    checker.visit_functiondef(module.body[0])
+
+    checker.add_message.assert_not_called()
+
+
+def test_docstrings_checker_reports_missing_section_spacing() -> None:
+    """Adjacent reStructuredText sections should be separated by blank lines."""
+    module = astroid.parse('''
+def greet(name: str) -> str:
+    """Greet someone.
+
+    :param name: Person to greet
+    :returns: A greeting
+    """
+    return name
+''')
+    checker = DocstringSpacingChecker(Mock())
+    checker.add_message = Mock()
+
+    checker.visit_functiondef(module.body[0])
+
+    checker.add_message.assert_called_once_with(
+        "docstring-section-spacing",
+        node=module.body[0],
+        args=("param", "returns"),
+    )
+
+
+def test_docstrings_checker_rejects_google_style_and_init_docstrings() -> None:
+    """Google-style fields and __init__ docstrings should be reported."""
+    module = astroid.parse('''
+class Greeter:
+    def __init__(self, name: str) -> None:
+        """Create a greeter.
+
+        Args:
+            name: Person to greet
+        """
+        self.name = name
+''')
+    checker = InitDocstringsChecker(Mock())
+    checker.add_message = Mock()
+
+    checker.visit_functiondef(module.body[0].body[0])
+
+    checker.add_message.assert_called_once_with("init-docstring", node=module.body[0].body[0])
+
+    non_rest_checker = NonRestDocstringsChecker(Mock())
+    non_rest_checker.add_message = Mock()
+
+    non_rest_checker.visit_functiondef(module.body[0].body[0])
+
+    non_rest_checker.add_message.assert_called_once_with("non-rest-docstring", node=module.body[0].body[0])
+
+    missing_returns_checker = MissingReturnsChecker(Mock())
+    missing_returns_checker.add_message = Mock()
+
+    missing_returns_checker.visit_functiondef(module.body[0].body[0])
+
+    missing_returns_checker.add_message.assert_called_once_with(
+        "missing-returns-doc",
+        node=module.body[0].body[0],
+    )
+
+
+def test_pydantic_model_config_checker_requires_model_config() -> None:
+    """Pydantic models should define model_config."""
+    module = astroid.parse("""
+from pydantic import BaseModel, ConfigDict
+
+class User(BaseModel):
+    name: str
+
+class ConfiguredUser(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+""")
+    checker = PydanticModelConfigChecker(Mock())
+    checker.add_message = Mock()
+
+    checker.visit_classdef(module.body[1])
+    checker.visit_classdef(module.body[2])
+
+    checker.add_message.assert_called_once_with(
+        "missing-pydantic-model-config",
+        node=module.body[1],
+        args=("User",),
+    )
+
+
+def test_pydantic_fields_checker_requires_field_for_configured_fields() -> None:
+    """Configured Pydantic fields should use Field."""
+    module = astroid.parse("""
+from typing import ClassVar
+from pydantic import BaseModel, Field
+
+class User(BaseModel):
+    name: str = "anonymous"
+    age: int = Field(default=0, ge=0)
+    kind: ClassVar[str] = "user"
+    required: str
+""")
+    checker = PydanticFieldsChecker(Mock())
+    checker.add_message = Mock()
+
+    checker.visit_classdef(module.body[2])
+
+    checker.add_message.assert_called_once_with(
+        "pydantic-field-required",
+        node=module.body[2].body[0],
+        args=("name",),
+    )
