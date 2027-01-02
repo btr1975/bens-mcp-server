@@ -60,14 +60,15 @@ class TypeHintsChecker(BaseChecker):
             arguments.append((node.args.kwarg, node.args.kwargannotation))
 
         for argument, annotation in arguments:
-            if argument.name in {"self", "cls"}:
+            argument_name = argument.name if isinstance(argument, nodes.AssignName) else argument
+            if argument_name in {"self", "cls"}:
                 continue
 
             if annotation is None:
                 self.add_message(
                     "missing-type-hint",
-                    node=argument,
-                    args=("argument", argument.name),
+                    node=argument if isinstance(argument, nodes.AssignName) else node,
+                    args=("argument", argument_name),
                 )
 
         if node.returns is None:
