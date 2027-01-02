@@ -242,6 +242,22 @@ class ConfiguredUser(BaseModel):
     )
 
 
+def test_pydantic_model_config_checker_accepts_annotated_config_and_qualified_base_model() -> None:
+    """Annotated model_config and qualified BaseModel references should pass."""
+    module = astroid.parse("""
+import pydantic
+
+class ConfiguredUser(pydantic.BaseModel):
+    model_config: pydantic.ConfigDict
+""")
+    checker = PydanticModelConfigChecker(Mock())
+    checker.add_message = Mock()
+
+    checker.visit_classdef(module.body[1])
+
+    checker.add_message.assert_not_called()
+
+
 def test_pydantic_fields_checker_requires_field_for_configured_fields() -> None:
     """Configured Pydantic fields should use Field."""
     module = astroid.parse("""
@@ -264,3 +280,19 @@ class User(BaseModel):
         node=module.body[2].body[0],
         args=("name",),
     )
+
+
+def test_pydantic_fields_checker_accepts_qualified_field_call() -> None:
+    """Qualified Pydantic Field calls should pass."""
+    module = astroid.parse("""
+import pydantic
+
+class User(pydantic.BaseModel):
+    name: str = pydantic.Field(default="anonymous")
+""")
+    checker = PydanticFieldsChecker(Mock())
+    checker.add_message = Mock()
+
+    checker.visit_classdef(module.body[1])
+
+    checker.add_message.assert_not_called()

@@ -43,19 +43,14 @@ class PydanticFieldsChecker(BaseChecker):
         if isinstance(node, nodes.Name):
             return node.name == "ClassVar"
         return (
-            isinstance(node, nodes.Subscript)
-            and isinstance(node.value, nodes.Name)
-            and node.value.name == "ClassVar"
+            isinstance(node, nodes.Subscript) and isinstance(node.value, nodes.Name) and node.value.name == "ClassVar"
         )
 
     @staticmethod
     def _is_field_call(node: nodes.NodeNG) -> bool:
-        return (
-            isinstance(node, nodes.Call)
-            and (
-                isinstance(node.func, nodes.Name)
-                and node.func.name == "Field"
-                or isinstance(node.func, nodes.Attribute)
-                and node.func.attrname == "Field"
-            )
+        return isinstance(node, nodes.Call) and (
+            isinstance(node.func, nodes.Name)
+            and node.func.name == "Field"
+            or isinstance(node.func, nodes.Attribute)
+            and node.func.attrname == "Field"
         )

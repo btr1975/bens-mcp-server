@@ -36,7 +36,4 @@ class PydanticModelConfigChecker(BaseChecker):
         else:
             return False
 
-        return any(
-            isinstance(target, nodes.AssignName) and target.name == "model_config"
-            for target in targets
-        )
+        return any(isinstance(target, nodes.AssignName) and target.name == "model_config" for target in targets)
