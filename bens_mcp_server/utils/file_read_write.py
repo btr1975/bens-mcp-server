@@ -4,7 +4,6 @@ utilities to read and write files
 
 import asyncio
 from pathlib import Path
-from shutil import rmtree
 from json import loads, dumps
 from yaml import safe_load, safe_dump
 

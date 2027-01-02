@@ -1,3 +1,7 @@
+"""
+Python standards tools
+"""
+
 from pathlib import Path
 import sys
 import json
@@ -43,7 +47,7 @@ async def pylint_python(code: str) -> dict:
             sys.executable,
             "-m",
             "pylint",
-            f"--load-plugins=bens_mcp_server.linters.pylint_linters",
+            "--load-plugins=bens_mcp_server.linters.pylint_linters",
             f"--rcfile={pylintrc.as_posix()}",
             "--output-format=json",
             file.as_posix(),
@@ -53,8 +57,8 @@ async def pylint_python(code: str) -> dict:
 
         try:
             violations = json.loads(result)
-        except json.JSONDecodeError:
-            raise RuntimeError("Pylint execution failed")
+        except json.JSONDecodeError as error:
+            raise RuntimeError("Pylint execution failed") from error
 
         return {
             "passed": True,

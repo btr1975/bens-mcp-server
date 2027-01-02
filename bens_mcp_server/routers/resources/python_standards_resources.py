@@ -3,7 +3,6 @@ Resources for Python standards
 """
 
 from pathlib import Path
-import json
 from fastmcp import FastMCP
 from bens_mcp_server.utils.file_read_write import read_json_file
 from bens_mcp_server.utils.logging import get_application_child_logger
