@@ -10,6 +10,16 @@
           "rationale": "Ensure consistent observability.",
           "bad_example": "print('Processing request')",
           "good_example": "logger.info('Processing request')"
+        },
+        {
+          "id": "W9002",
+          "symbol": "missing-type-hint",
+          "category": "typing",
+          "severity": "warning",
+          "description": "Use type hints for function arguments and return values.",
+          "rationale": "Improve static analysis and code clarity.",
+          "bad_example": "def greet(name):",
+          "good_example": "def greet(name: str) -> str:"
         }
     ]
 }
