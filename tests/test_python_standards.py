@@ -1,6 +1,7 @@
 """Tests for Python standards resources and tools."""
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -86,3 +87,42 @@ async def test_pylint_python_rejects_invalid_json(monkeypatch: pytest.MonkeyPatc
 
     with pytest.raises(RuntimeError, match="Pylint execution failed"):
         await python_standards_tools.pylint_python("print('hello')")
+
+
+@pytest.mark.asyncio
+async def test_pylint_python_location_copies_directory_and_excludes_virtual_environments(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path,
+) -> None:
+    """The location tool should lint a copied tree without virtual environments."""
+    source_directory = tmp_path.joinpath("project")
+    source_directory.joinpath("package").mkdir(parents=True)
+    source_directory.joinpath(".venv", "Lib").mkdir(parents=True)
+    source_directory.joinpath("package", "__init__.py").write_text("value = 1\n", encoding="utf-8")
+    source_directory.joinpath(".venv", "Lib", "ignored.py").write_text("print('ignored')\n", encoding="utf-8")
+    client = FakeShellClient(result="[]")
+
+    async def run_command(**kwargs: object) -> str:
+        client.calls.append(kwargs)
+        command = kwargs["command"]
+        copied_directory = Path(command[-1])
+        assert not copied_directory.joinpath(".venv").exists()
+        assert copied_directory.joinpath("package", "__init__.py").is_file()
+        return "[]"
+
+    client.run_command = run_command
+    monkeypatch.setattr(python_standards_tools, "SubprocessShellClient", lambda: client)
+
+    result = await python_standards_tools.pylint_python_location(str(source_directory))
+
+    assert result["violation_count"] == 0
+    command = client.calls[0]["command"]
+    copied_directory = command[-1]
+    assert copied_directory.endswith("\\project") or copied_directory.endswith("/project")
+
+
+@pytest.mark.asyncio
+async def test_pylint_python_location_rejects_missing_directory() -> None:
+    """The location tool should reject a missing directory."""
+    with pytest.raises(FileNotFoundError, match="Location not found"):
+        await python_standards_tools.pylint_python_location("missing-location")
